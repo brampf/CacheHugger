@@ -103,6 +103,12 @@ extension Repo {
     var formatGroup: FormatGroup { FormatGroup(metadata.format) }
     var formatTitle: String { id.kind == .model && !isEmpty ? metadata.format.rawValue : "" }
     var quantizationTitle: String { metadata.quantizations.formatted(.list(type: .and, width: .narrow)) }
+    /// The first quantization and how many more, so that the table column stays narrow.
+    var quantizationSummary: String {
+        let all = metadata.quantizations
+        guard let first = all.first else { return "" }
+        return all.count == 1 ? first : "\(first) +\(all.count - 1)"
+    }
     var lastAccessedForSorting: Date { lastAccessed ?? .distantPast }
 }
 

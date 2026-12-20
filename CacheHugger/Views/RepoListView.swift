@@ -30,13 +30,13 @@ struct RepoListView: View {
             TableColumn("Type", value: \.typeTitle) { repo in
                 Text(repo.typeTitle).foregroundStyle(.secondary).help(repo.metadata.type?.explanation ?? "")
             }
-            .width(min: 70, ideal: 116)
+            .width(min: 112, ideal: 116)
             TableColumn("Format", value: \.formatTitle) { Text($0.formatTitle).foregroundStyle(.secondary) }
-                .width(min: 60, ideal: 92)
+                .width(min: 88, ideal: 92)
             TableColumn("Quantization", value: \.quantizationTitle) { repo in
-                Text(repo.quantizationTitle).foregroundStyle(.secondary).help(repo.quantizationTitle)
+                Text(repo.quantizationSummary).foregroundStyle(.secondary).help(repo.quantizationTitle)
             }
-            .width(min: 60, ideal: 120)
+            .width(min: 100, ideal: 120)
             TableColumn("Used By") { UsersCell(model: model, repo: $0) }
                 .width(min: 60, ideal: 70)
             TableColumn("Last Access", value: \.lastAccessedForSorting) { repo in
