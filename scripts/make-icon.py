@@ -8,6 +8,7 @@ Usage: python3 scripts/make-icon.py
 import json
 import math
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -121,8 +122,13 @@ def export_preview():
     developer = subprocess.run(["xcode-select", "-p"], capture_output=True, text=True, check=True).stdout.strip()
     tool = Path(developer).parent / "Applications/Icon Composer.app/Contents/Executables/ictool"
     (ROOT / "docs").mkdir(exist_ok=True)
-    subprocess.run([tool, ICON, "--export-image", "--output-file", ROOT / "docs" / "icon.png", "--platform", "macOS",
-                    "--rendition", "Default", "--width", "256", "--height", "256", "--scale", "2"], check=True)
+    with tempfile.TemporaryDirectory() as folder:
+        rendered = Path(folder) / "icon.png"
+        subprocess.run([tool, ICON, "--export-image", "--output-file", rendered, "--platform", "macOS",
+                        "--rendition", "Default", "--width", "256", "--height", "256", "--scale", "1"], check=True)
+        # ictool writes 16-bit Display P3, which some Markdown viewers do not show; 8-bit sRGB works everywhere.
+        subprocess.run(["sips", "--matchTo", "/System/Library/ColorSync/Profiles/sRGB Profile.icc", rendered,
+                        "--out", ROOT / "docs" / "icon.png"], check=True, capture_output=True)
 
 
 if __name__ == "__main__":
