@@ -10,7 +10,8 @@ struct RepoListView: View {
     private var rows: [Repo] {
         let repos = model.repos(in: section)
         let matching = search.isEmpty ? repos : repos.filter { repo in
-            [repo.id.name, repo.metadata.architecture, repo.metadata.task, repo.formatTitle, repo.quantizationTitle]
+            [repo.id.name, repo.metadata.architecture, repo.metadata.task, repo.typeTitle, repo.metadata.type?.title,
+             repo.formatTitle, repo.quantizationTitle]
                 .contains { $0?.localizedStandardContains(search) == true }
         }
         return matching.sorted(using: order)
@@ -26,6 +27,10 @@ struct RepoListView: View {
                 Text(repo.size.bytes).monospacedDigit().frame(maxWidth: .infinity, alignment: .trailing)
             }
             .width(min: 64, ideal: 76, max: 100)
+            TableColumn("Type", value: \.typeTitle) { repo in
+                Text(repo.typeTitle).foregroundStyle(.secondary).help(repo.metadata.type?.explanation ?? "")
+            }
+            .width(min: 70, ideal: 116)
             TableColumn("Format", value: \.formatTitle) { Text($0.formatTitle).foregroundStyle(.secondary) }
                 .width(min: 60, ideal: 92)
             TableColumn("Quantization", value: \.quantizationTitle) { repo in
@@ -43,7 +48,7 @@ struct RepoListView: View {
         }
         .contextMenu(forSelectionType: RepoID.self) { RepoActions(ids: $0) } primaryAction: { _ in model.showsInspector = true }
         .onDeleteCommand { if !model.selection.isEmpty { model.requestDeletion(of: model.selection) } }
-        .searchable(text: $search, placement: .toolbar, prompt: "Name, architecture, format")
+        .searchable(text: $search, placement: .toolbar, prompt: "Name, type, format")
         .overlay {
             if rows.isEmpty {
                 if search.isEmpty { emptyState } else { ContentUnavailableView.search(text: search) }
@@ -87,6 +92,9 @@ struct RepoListView: View {
         if section == .inUse {
             ContentUnavailableView("Nothing Is Open", systemImage: "bolt.slash",
                 description: Text("Repositories appear here while a running app reads or downloads their files."))
+        } else if section == .other {
+            ContentUnavailableView("All Accounted For", systemImage: "checkmark.circle",
+                description: Text("Every repository is used by an app that CacheHugger knows."))
         } else {
             ContentUnavailableView("Nothing Cached", systemImage: "cube.transparent")
         }
@@ -95,9 +103,12 @@ struct RepoListView: View {
     private var title: String {
         switch section {
         case .kind(let kind): kind.pluralTitle
+        case .type(let type): type.shortTitle
+        case .mixtureOfExperts: "Mixture of Experts"
         case .inUse: "Open Now"
         case .library: LibraryApp.title
         case .splash: SplashApp.name
+        case .other: "Other"
         default: "All"
         }
     }

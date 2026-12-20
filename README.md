@@ -3,8 +3,9 @@
 A native macOS app that shows what is in your Hugging Face cache, how much space it takes and which apps use it, and that removes what you no longer need without breaking the rest.
 
 - **Overview:** every cached repository as a tile sized by disk use.
+- **Type:** language, vision, image or video generation, embedding, audio or draft model, and whether it is a mixture of experts, without looking it up on Hugging Face. The sidebar lists each type.
 - **Details:** format, architecture, quantizations, context length, license, revisions and related models, read from the cached files themselves.
-- **Used by:** processes that have a model open right now, the LM Studio and Bionic library, models installed in Splash, and engines that pin a revision.
+- **Used by:** processes that have a model open right now, the LM Studio and Bionic library, models installed in Splash, and engines that pin a revision. Everything else is listed under Other.
 - **Delete precisely:** a repository, one quantization or pipeline component, or one revision. Before you confirm, you see how much space it really frees.
 - **Clean up:** abandoned downloads, files without a model, empty repositories, the Xet transfer cache and older revisions.
 

@@ -42,11 +42,19 @@ struct RepoDetailView: View {
     private var details: some View {
         let metadata = repo.metadata
         return SwiftUI.Section("Details") {
+            if let type = metadata.type {
+                LabeledContent("Type", value: type.title).help(type.explanation)
+            } else if let value = metadata.task {
+                LabeledContent("Task", value: value)
+            }
+            if metadata.isMixtureOfExperts, let experts = metadata.experts {
+                LabeledContent("Experts", value: metadata.activeExperts.map { "\($0) of \(experts) active" } ?? "\(experts)")
+                    .help("A mixture of experts uses only some of its weights for each token, so it runs faster than its size suggests.")
+            }
             if repo.id.kind == .model { LabeledContent("Format", value: metadata.format.rawValue) }
             if let value = metadata.architecture { LabeledContent("Architecture", value: value) }
             if let value = metadata.sizeLabel { LabeledContent("Model size", value: value) }
             if let value = metadata.contextLength { LabeledContent("Context", value: "\(value.formatted()) tokens") }
-            if let value = metadata.task { LabeledContent("Task", value: value) }
             if let value = metadata.license { LabeledContent("License", value: value) }
             if let date = repo.lastAccessed {
                 LabeledContent("Last access") { Text(date, format: .dateTime.day().month().year().hour().minute()) }
@@ -57,9 +65,7 @@ struct RepoDetailView: View {
     @ViewBuilder private var usage: some View {
         let users = model.users(of: repo)
         let installed = model.splashModels(using: repo.id)
-        // Splash pins everything it installs, so its pin says something only if the installation is gone.
-        let engines = Set(repo.revisions.flatMap(\.refs).compactMap { RefNamespace(ref: $0)?.name })
-            .filter { installed.isEmpty || $0 != "splash" }.sorted()
+        let engines = model.pinningEngines(of: repo)
         SwiftUI.Section("Used By") {
             ForEach(users) { ProcessRow(process: $0, detail: repo.isDownloading ? "Downloading" : "Files open") }
             if let entry = model.library[repo.id] {
@@ -88,7 +94,7 @@ struct RepoDetailView: View {
                 Label("Pinned by \(engine)", systemImage: "pin")
                     .help("The \(engine) engine keeps its own reference to a revision of this repository.")
             }
-            if users.isEmpty, model.library[repo.id] == nil, installed.isEmpty, engines.isEmpty {
+            if !model.hasKnownUse(repo) {
                 Text("No known app").foregroundStyle(.secondary)
             }
         }

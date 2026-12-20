@@ -39,6 +39,20 @@ Open files and memory mappings of the user's processes are compared with cached 
 
 LM Studio and Splash also record which cached models they know. LM Studio names folders, so a warning about it covers the whole repository. Splash names every file it links, so a warning names exactly the installations that lose one, including those that only use the repository as a draft model. Both records are read, never written.
 
+Other lists repositories that none of these explain. It is a list to review, not a cleanup suggestion: an app CacheHugger does not know may still need them.
+
+## Model type
+
+The type says what a model does. Mixture of experts is shown separately because it describes how a model is built, and models of any type can use it. The cached files decide first, because they show what this download can do; the model card's `pipeline_tag` only fills gaps:
+
+1. Draft: `config.json` names a draft architecture or carries a DFlash or EAGLE section, or every GGUF is a draft head.
+2. Image or video generation: a diffusers `model_index.json` or `modular_model_index.json`.
+3. Vision: `vision_config` in `config.json`, or a GGUF model with its vision projector (`mmproj`).
+4. The model card's `pipeline_tag`.
+5. Embedding: a GGUF with a pooling type. Language: a causal language model in `config.json`, or a GGUF model of any other architecture.
+
+Without any of these the type stays empty. A GGUF repository whose projector was not downloaded counts as a language model, because that is what the cached files can do.
+
 This needs access to other processes and to a folder outside any container, so the app is not sandboxed and cannot be distributed through the Mac App Store.
 
 ## Interface

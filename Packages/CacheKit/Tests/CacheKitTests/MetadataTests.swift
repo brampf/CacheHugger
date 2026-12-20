@@ -86,6 +86,48 @@ import Testing
         #expect(scan.relationships(of: base) == [Relationship(repo: derived, kind: .derivative)])
     }
 
+    @Test func typeAndExpertsFromCachedFiles() throws {
+        let cache = try CacheFixture()
+        let commit = CacheFixture.commit("a")
+        func repo(_ name: String, _ files: [String: Data]) throws {
+            for (index, (path, data)) in files.sorted(by: { $0.key < $1.key }).enumerated() {
+                try cache.write("models--org--\(name)/blobs/e\(index)", data)
+                try cache.add(path, etag: "e\(index)", to: "models--org--\(name)", commit: commit)
+            }
+        }
+        func text(_ value: String) -> Data { Data(value.utf8) }
+        let moe = GGUFWriter().string("general.architecture", "qwen4").string("general.type", "model")
+            .uint32("qwen4.expert_count", 256).uint32("qwen4.expert_used_count", 8).data
+        let projector = GGUFWriter().string("general.architecture", "clip").string("general.type", "mmproj").data
+
+        try repo("vision-gguf", ["m-Q4_K_M.gguf": moe, "mmproj-BF16.gguf": projector])
+        try repo("text-gguf", ["m-Q4_K_M.gguf": GGUFWriter().string("general.architecture", "llama").data])
+        try repo("embed-gguf", ["m-F16.gguf": GGUFWriter().string("general.architecture", "bert").uint32("bert.pooling_type", 1).data])
+        try repo("vision-mlx", ["config.json": text(#"{"architectures": ["XForConditionalGeneration"], "vision_config": {},"#
+                                                     + #" "text_config": {"num_experts": 64, "num_experts_per_tok": 4}}"#)])
+        try repo("text-mlx", ["config.json": text(#"{"architectures": ["LlamaForCausalLM"]}"#)])
+        try repo("drafter", ["config.json": text(#"{"architectures": ["DFlash2DraftModel"], "dflash_config": {}}"#)])
+        try repo("image", ["model_index.json": text(#"{"_class_name": "FluxPipeline"}"#)])
+        try repo("video", ["model_index.json": text("{}"), "README.md": text("---\npipeline_tag: text-to-video\n---\n")])
+        try repo("speech", ["config.json": text(#"{"architectures": ["WhisperForConditionalGeneration"]}"#),
+                            "README.md": text("---\npipeline_tag: automatic-speech-recognition\n---\n")])
+        try repo("unknown", ["config.json": text(#"{"architectures": ["BertModel"]}"#)])
+
+        let scan = try cache.scanner.scan()
+        func metadata(_ name: String) -> RepoMetadata? { scan.repo(RepoID(kind: .model, name: "org/" + name))?.metadata }
+        let expected: [String: ModelType?] = [
+            "vision-gguf": .vision, "text-gguf": .language, "embed-gguf": .embedding, "vision-mlx": .vision,
+            "text-mlx": .language, "drafter": .draft, "image": .imageGeneration, "video": .videoGeneration,
+            "speech": .audio, "unknown": nil,
+        ]
+        for (name, type) in expected { #expect(metadata(name)?.type == type, "\(name)") }
+        #expect(metadata("vision-gguf")?.experts == 256)
+        #expect(metadata("vision-gguf")?.activeExperts == 8)
+        #expect(metadata("vision-mlx")?.experts == 64)
+        #expect(metadata("vision-mlx")?.activeExperts == 4)
+        #expect(metadata("text-mlx")?.isMixtureOfExperts == false)
+    }
+
     @Test func lmStudioLibrary() throws {
         let cache = try CacheFixture()
         let repo = RepoID(kind: .model, name: "Org/Name")

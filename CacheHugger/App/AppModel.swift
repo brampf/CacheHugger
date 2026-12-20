@@ -7,9 +7,13 @@ enum Section: Hashable {
     case overview
     case all
     case kind(RepoKind)
+    case type(ModelType)
+    case mixtureOfExperts
     case inUse
     case library
     case splash
+    /// Repositories no known app uses.
+    case other
     case cleanup
 }
 
@@ -151,10 +155,27 @@ final class AppModel {
         switch section {
         case .overview, .all, .cleanup: repos
         case .kind(let kind): repos.filter { $0.id.kind == kind }
+        case .type(let type): repos.filter { $0.metadata.type == type }
+        case .mixtureOfExperts: repos.filter(\.metadata.isMixtureOfExperts)
         case .inUse: repos.filter { !users(of: $0).isEmpty }
         case .library: repos.filter { library[$0.id] != nil }
         case .splash: repos.filter { !splashModels(using: $0.id).isEmpty }
+        case .other: repos.filter { !hasKnownUse($0) }
         }
+    }
+
+    /// Whether a running process, LM Studio, Splash or an engine's pin explains why the repository is here.
+    func hasKnownUse(_ repo: Repo) -> Bool {
+        !users(of: repo).isEmpty || library[repo.id] != nil || !splashModels(using: repo.id).isEmpty
+            || !pinningEngines(of: repo).isEmpty
+    }
+
+    /// Engines that pin a revision with a ref of their own. Splash pins everything it installs,
+    /// so its pin says something only if the installation is gone.
+    func pinningEngines(of repo: Repo) -> [String] {
+        let installed = !splashModels(using: repo.id).isEmpty
+        return Set(repo.revisions.flatMap(\.refs).compactMap { RefNamespace(ref: $0)?.name })
+            .filter { !installed || $0 != "splash" }.sorted()
     }
 
     func users(of repo: Repo) -> [ProcessUsage] {

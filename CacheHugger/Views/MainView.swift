@@ -55,10 +55,21 @@ private struct SidebarView: View {
                     if !model.repos(in: .kind(kind)).isEmpty { row(kind.pluralTitle, kind.symbol, .kind(kind)) }
                 }
             }
+            if ModelType.allCases.contains(where: { !model.repos(in: .type($0)).isEmpty }) {
+                SwiftUI.Section("Type") {
+                    ForEach(ModelType.allCases, id: \.self) { type in
+                        if !model.repos(in: .type(type)).isEmpty { row(type.shortTitle, type.symbol, .type(type)) }
+                    }
+                    if !model.repos(in: .mixtureOfExperts).isEmpty {
+                        row("Mixture of Experts", "circle.grid.3x3", .mixtureOfExperts)
+                    }
+                }
+            }
             SwiftUI.Section("Used By") {
                 row("Open Now", "bolt", .inUse)
                 if !model.library.isEmpty { row(LibraryApp.title, "books.vertical", .library) }
                 if !model.splashModels.isEmpty { row(SplashApp.name, "drop", .splash) }
+                if !model.repos(in: .other).isEmpty { row("Other", "questionmark.circle", .other) }
             }
             SwiftUI.Section("Maintenance") {
                 Label("Clean Up", systemImage: "sparkles")

@@ -42,7 +42,64 @@ enum FormatGroup: String, CaseIterable, Identifiable {
     var color: Color { Color("Format" + rawValue) }
 }
 
+extension ModelType {
+    /// For the table.
+    var shortTitle: String {
+        switch self {
+        case .language: "Language"
+        case .vision: "Vision"
+        case .imageGeneration: "Image"
+        case .videoGeneration: "Video"
+        case .embedding: "Embedding"
+        case .audio: "Audio"
+        case .draft: "Draft"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .language: "text.bubble"
+        case .vision: "eye"
+        case .imageGeneration: "photo"
+        case .videoGeneration: "film"
+        case .embedding: "text.magnifyingglass"
+        case .audio: "waveform"
+        case .draft: "hare"
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .language: "Language model"
+        case .vision: "Vision language model"
+        case .imageGeneration: "Image generation"
+        case .videoGeneration: "Video generation"
+        case .embedding: "Embedding model"
+        case .audio: "Speech and audio"
+        case .draft: "Draft model"
+        }
+    }
+
+    var explanation: String {
+        switch self {
+        case .language: "Reads and writes text."
+        case .vision: "Reads images along with text and writes text."
+        case .imageGeneration: "Creates or edits images."
+        case .videoGeneration: "Creates videos."
+        case .embedding: "Turns text into vectors for search."
+        case .audio: "Transcribes or produces speech and audio."
+        case .draft: "Speeds up a larger model by proposing tokens. Not usable on its own."
+        }
+    }
+}
+
 extension Repo {
+    /// e.g. "Vision · MoE"; empty if the files don't tell.
+    var typeTitle: String {
+        let type = metadata.type?.shortTitle
+        return [type, metadata.isMixtureOfExperts ? "MoE" : nil].compactMap(\.self).joined(separator: " · ")
+    }
+
     var formatGroup: FormatGroup { FormatGroup(metadata.format) }
     var formatTitle: String { id.kind == .model && !isEmpty ? metadata.format.rawValue : "" }
     var quantizationTitle: String { metadata.quantizations.formatted(.list(type: .and, width: .narrow)) }
