@@ -95,11 +95,13 @@ def main():
     (assets / "spine.svg").write_text(svg(limb(SPINE)))
 
     black, soft = color(12, 10, 9), color(24, 20, 17)
+    orange = {
+        "linear-gradient": [color(255, 186, 26), color(196, 82, 0)],
+        "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": 1}},
+    }
     document = {
-        "fill": {
-            "linear-gradient": [color(255, 186, 26), color(196, 82, 0)],
-            "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": 1}},
-        },
+        # Without a fill of its own, the Dark style gets a black background that hides the creature.
+        "fill-specializations": [{"value": orange}, {"appearance": "dark", "value": orange}],
         # Front to back.
         "groups": [
             group("Back", [layer("Spine", "spine.svg", color(62, 52, 44))], 0.5),

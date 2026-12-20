@@ -21,6 +21,8 @@ scripts/build.sh            # Release build; prints the path of the app
 scripts/test.sh             # All tests; they use synthetic caches only
 ```
 
+`build.sh` records the Git commit, which the About window shows after the version. Uncommitted changes add `-dirty`. Builds made in Xcode show the build number instead.
+
 Or open `CacheHugger.xcodeproj` and run the `CacheHugger` scheme. Builds are signed ad hoc, so no Apple developer account is needed. A copy downloaded from elsewhere is not notarized, and macOS will ask for confirmation before it opens.
 
 ## Cache location

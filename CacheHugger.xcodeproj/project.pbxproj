@@ -127,6 +127,8 @@
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"PRODUCT_BUNDLE_IDENTIFIER" = "de.brampf.cachehugger";
 				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_FILE" = "Info.plist";
+				"GIT_COMMIT" = "";
 				"INFOPLIST_KEY_NSPrincipalClass" = "NSApplication";
 				"CURRENT_PROJECT_VERSION" = "1";
 				"MARKETING_VERSION" = "0.1.0";
@@ -147,6 +149,8 @@
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"PRODUCT_BUNDLE_IDENTIFIER" = "de.brampf.cachehugger";
 				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_FILE" = "Info.plist";
+				"GIT_COMMIT" = "";
 				"INFOPLIST_KEY_NSPrincipalClass" = "NSApplication";
 				"CURRENT_PROJECT_VERSION" = "1";
 				"MARKETING_VERSION" = "0.1.0";
