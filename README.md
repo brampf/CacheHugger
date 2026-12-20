@@ -40,3 +40,7 @@ CacheHugger looks in `~/.cache/huggingface/hub`. If your cache is elsewhere, cho
 - [CHANGELOG.md](CHANGELOG.md)
 
 CacheHugger is not affiliated with Hugging Face, LM Studio or the makers of any model.
+
+## License
+
+[MIT](LICENSE)
