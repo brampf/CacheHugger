@@ -1,0 +1,42 @@
+# CacheHugger
+
+A native macOS app that shows what is in your Hugging Face cache, how much space it takes and which apps use it, and that removes what you no longer need without breaking the rest.
+
+- **Overview:** every cached repository as a tile sized by disk use.
+- **Details:** format, architecture, quantizations, context length, license, revisions and related models, read from the cached files themselves.
+- **Used by:** processes that have a model open right now, the LM Studio and Bionic library, and engines that pin a revision.
+- **Delete precisely:** a repository, one quantization or pipeline component, or one revision. Before you confirm, you see how much space it really frees.
+- **Clean up:** abandoned downloads, files without a model, empty repositories, the Xet transfer cache and older revisions.
+
+CacheHugger makes no network requests. It has no third-party dependencies and does not need Python or the `hf` command-line tool.
+
+## Requirements
+
+macOS 27 and Xcode 27 with Swift 6.2 or later.
+
+## Build and test
+
+```bash
+scripts/build.sh            # Release build; prints the path of the app
+scripts/test.sh             # All tests; they use synthetic caches only
+```
+
+Or open `CacheHugger.xcodeproj` and run the `CacheHugger` scheme. Builds are signed ad hoc, so no Apple developer account is needed. A copy downloaded from elsewhere is not notarized, and macOS will ask for confirmation before it opens.
+
+## Cache location
+
+CacheHugger looks in `~/.cache/huggingface/hub`. If your cache is elsewhere, choose the folder in Settings. Apps started from the Dock do not see variables from your shell profile; `HF_HUB_CACHE`, `HF_HOME` and `XDG_CACHE_HOME` apply only if you start the app from a shell that sets them.
+
+## Limits
+
+- "Used by" covers processes of your own user account. "Listed in LM Studio" means the app knows the model, not that it was ever loaded.
+- The LM Studio index is a private file. If its format changes, the library section disappears and everything else keeps working.
+- "Similar name" relations are a guess from repository names. "Base model" relations come from the model card or GGUF header.
+- Deleted files do not go to the Trash.
+
+## Documentation
+
+- [DESIGN.md](DESIGN.md): decisions and safety rules
+- [CHANGELOG.md](CHANGELOG.md)
+
+CacheHugger is not affiliated with Hugging Face, LM Studio or the makers of any model.

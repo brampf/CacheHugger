@@ -1,0 +1,177 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+
+	};
+	"objectVersion" = 77;
+	"objects" = {
+		"000000000000000000000001" = {
+			"isa" = "PBXProject";
+			"buildConfigurationList" = "00000000000000000000000A";
+			"preferredProjectObjectVersion" = 77;
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = 0;
+			"knownRegions" = ("en", "Base",);
+			"mainGroup" = "000000000000000000000002";
+			"productRefGroup" = "000000000000000000000004";
+			"packageReferences" = ("000000000000000000000012",);
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = ("000000000000000000000005",);
+		};
+		"000000000000000000000002" = {
+			"isa" = "PBXGroup";
+			"children" = ("000000000000000000000003", "000000000000000000000004",);
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000003" = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"path" = "CacheHugger";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000004" = {
+			"isa" = "PBXGroup";
+			"children" = ("000000000000000000000007",);
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000005" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "00000000000000000000000B";
+			"buildPhases" = ("000000000000000000000009", "000000000000000000000010", "000000000000000000000011",);
+			"buildRules" = ();
+			"dependencies" = ();
+			"fileSystemSynchronizedGroups" = ("000000000000000000000003",);
+			"packageProductDependencies" = ("000000000000000000000013", "000000000000000000000014",);
+			"name" = "CacheHugger";
+			"productName" = "CacheHugger";
+			"productReference" = "000000000000000000000007";
+			"productType" = "com.apple.product-type.application";
+		};
+		"000000000000000000000007" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = 0;
+			"path" = "CacheHugger.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"000000000000000000000012" = {
+			"isa" = "XCLocalSwiftPackageReference";
+			"relativePath" = "Packages/CacheKit";
+		};
+		"000000000000000000000013" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"productName" = "CacheKit";
+		};
+		"000000000000000000000014" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"productName" = "TreemapLayout";
+		};
+		"000000000000000000000015" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "000000000000000000000013";
+		};
+		"000000000000000000000016" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "000000000000000000000014";
+		};
+		"000000000000000000000009" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"00000000000000000000000A" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("00000000000000000000000C", "00000000000000000000000D",);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"00000000000000000000000B" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("00000000000000000000000E", "00000000000000000000000F",);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"00000000000000000000000C" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SDKROOT" = "macosx";
+				"MACOSX_DEPLOYMENT_TARGET" = "27.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_DEFAULT_ACTOR_ISOLATION" = "MainActor";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
+			};
+		};
+		"00000000000000000000000D" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SDKROOT" = "macosx";
+				"MACOSX_DEPLOYMENT_TARGET" = "27.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_DEFAULT_ACTOR_ISOLATION" = "MainActor";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+			};
+		};
+		"00000000000000000000000E" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "de.brampf.cachehugger";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_NSPrincipalClass" = "NSApplication";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "0.1.0";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "AccentColor";
+				"CODE_SIGN_STYLE" = "Manual";
+				"CODE_SIGN_IDENTITY" = "-";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.developer-tools";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/../Frameworks",);
+			};
+		};
+		"00000000000000000000000F" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "de.brampf.cachehugger";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_NSPrincipalClass" = "NSApplication";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "0.1.0";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "AccentColor";
+				"CODE_SIGN_STYLE" = "Manual";
+				"CODE_SIGN_IDENTITY" = "-";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.developer-tools";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/../Frameworks",);
+			};
+		};
+		"000000000000000000000010" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ("000000000000000000000015", "000000000000000000000016",);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"000000000000000000000011" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+	};
+	"rootObject" = "000000000000000000000001";
+}
