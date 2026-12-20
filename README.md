@@ -26,6 +26,8 @@ A Mac with Apple silicon and macOS 27. Building needs Xcode 27 with Swift 6.2 or
 There are no prebuilt downloads yet. Clone the repository, then build the app and copy it to Applications:
 
 ```bash
+git clone https://github.com/brampf/CacheHugger.git
+cd CacheHugger
 scripts/build.sh
 cp -R build/DerivedData/Build/Products/Release/CacheHugger.app /Applications/
 ```
