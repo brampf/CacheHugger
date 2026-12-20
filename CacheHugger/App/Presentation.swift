@@ -64,7 +64,7 @@ extension ModelType {
         case .videoGeneration: "film"
         case .embedding: "text.magnifyingglass"
         case .audio: "waveform"
-        case .draft: "hare"
+        case .draft: "arrow.triangle.branch"
         }
     }
 
@@ -111,7 +111,7 @@ extension Variant.Role {
         switch self {
         case .weights: "cube"
         case .component: "square.stack.3d.up"
-        case .draft: "hare"
+        case .draft: "arrow.triangle.branch"
         case .projector: "eye"
         case .supporting: "doc.text"
         }
