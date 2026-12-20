@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Draws the app icon's layers and writes CacheHugger/AppIcon.icon (Icon Composer format).
+"""Draws the app icon's layers and writes CacheHugger/AppIcon.icon (Icon Composer format),
+then exports docs/icon.png for the README with Xcode's icon tool.
 
 The creature is original artwork: smooth centre lines that are given a varying thickness.
 Usage: python3 scripts/make-icon.py
 """
 import json
 import math
+import subprocess
 from pathlib import Path
 
-ICON = Path(__file__).resolve().parent.parent / "CacheHugger" / "AppIcon.icon"
+ROOT = Path(__file__).resolve().parent.parent
+ICON = ROOT / "CacheHugger" / "AppIcon.icon"
 CENTER = 512
 
 
@@ -111,6 +114,15 @@ def main():
         "supported-platforms": {"squares": ["macOS"]},
     }
     (ICON / "icon.json").write_text(json.dumps(document, indent=2) + "\n")
+    export_preview()
+
+
+def export_preview():
+    developer = subprocess.run(["xcode-select", "-p"], capture_output=True, text=True, check=True).stdout.strip()
+    tool = Path(developer).parent / "Applications/Icon Composer.app/Contents/Executables/ictool"
+    (ROOT / "docs").mkdir(exist_ok=True)
+    subprocess.run([tool, ICON, "--export-image", "--output-file", ROOT / "docs" / "icon.png", "--platform", "macOS",
+                    "--rendition", "Default", "--width", "256", "--height", "256", "--scale", "2"], check=True)
 
 
 if __name__ == "__main__":

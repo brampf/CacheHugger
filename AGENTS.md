@@ -9,7 +9,7 @@ Start with [README.md](README.md) for commands and [DESIGN.md](DESIGN.md) for de
 - A change to scanning or deletion needs a test. Keep the deletion rules in DESIGN.md true.
 - Compare new scanner behavior with a real cache, read-only. Fixtures only contain what we already know.
 - Leave anything in the cache that is not understood.
-- Generated files belong in `build/`, which is ignored.
+- Generated files belong in `build/`, which is ignored. The exception is `docs/`, which holds the README images: `scripts/make-icon.py` exports `icon.png`, and the screenshots are taken from a release build.
 
 ## Before delivery
 

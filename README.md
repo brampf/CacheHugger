@@ -1,6 +1,10 @@
+<p align="center"><img src="docs/icon.png" width="128" height="128" alt="CacheHugger app icon"></p>
+
 # CacheHugger
 
 A native macOS app that shows what is in your Hugging Face cache, how much space it takes and which apps use it, and that removes what you no longer need without breaking the rest.
+
+![The library: every cached model with its size, type, format and the apps that use it, and details of the selected model](docs/library.png)
 
 - **Overview:** every cached repository as a tile sized by disk use.
 - **Type:** language, vision, image or video generation, embedding, audio or draft model, and whether it is a mixture of experts, without looking it up on Hugging Face. The sidebar lists each type.
@@ -8,6 +12,8 @@ A native macOS app that shows what is in your Hugging Face cache, how much space
 - **Used by:** processes that have a model open right now, the LM Studio and Bionic library, models installed in Splash, and engines that pin a revision. Everything else is listed under Other.
 - **Delete precisely:** a repository, one quantization or pipeline component, or one revision. Before you confirm, you see how much space it really frees.
 - **Clean up:** abandoned downloads, files without a model, empty repositories, the Xet transfer cache and older revisions.
+
+![The overview: a treemap of the cache by disk use, colored by format](docs/overview.png)
 
 CacheHugger makes no network requests. It has no third-party dependencies and does not need Python or the `hf` command-line tool.
 
