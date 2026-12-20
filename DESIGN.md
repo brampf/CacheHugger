@@ -8,7 +8,7 @@ Hugging Face publishes the [cache layout](https://huggingface.co/docs/hub/local-
 |---|---|---|
 | Dependencies | Python, `huggingface_hub` and its packages, or a bundled runtime | None |
 | Repositories, revisions, sizes | Yes | Yes |
-| Processes using a model, LM Studio library | No | Yes |
+| Processes using a model, LM Studio and Splash libraries | No | Yes |
 | Format, architecture, quantization | No | Yes |
 | Deleting one quantization | File by file | Yes |
 | Risk | Version on the user's Mac varies | We must follow changes to the layout |
@@ -36,6 +36,8 @@ The last row is the cost of this decision. Tests on synthetic caches cover each 
 ## Detecting use
 
 Open files and memory mappings of the user's processes are compared with cached files by device and inode (`libproc`). Mappings matter because inference engines often close a model file after mapping it. For Python and Node, the script name is shown; other arguments may hold secrets and are discarded.
+
+LM Studio and Splash also record which cached models they know. LM Studio names folders, so a warning about it covers the whole repository. Splash names every file it links, so a warning names exactly the installations that lose one, including those that only use the repository as a draft model. Both records are read, never written.
 
 This needs access to other processes and to a folder outside any container, so the app is not sandboxed and cannot be distributed through the Mac App Store.
 

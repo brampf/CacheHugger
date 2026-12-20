@@ -97,6 +97,7 @@ struct RepoListView: View {
         case .kind(let kind): kind.pluralTitle
         case .inUse: "Open Now"
         case .library: LibraryApp.title
+        case .splash: SplashApp.name
         default: "All"
         }
     }
@@ -154,6 +155,12 @@ private struct UsersCell: View {
                             .accessibilityLabel("Listed in \(entry.app.name)")
                     }
                 }
+            }
+            if let url = SplashApp.url, !model.splashModels(using: repo.id).isEmpty,
+               !users.contains(where: { $0.application?.path == url.path }) {
+                AppIcon(url: url)
+                    .help("Installed in \(SplashApp.name)")
+                    .accessibilityLabel("Installed in \(SplashApp.name)")
             }
         }
     }

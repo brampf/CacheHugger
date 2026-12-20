@@ -78,6 +78,11 @@ enum LibraryApp: String, CaseIterable, Identifiable {
     }
 }
 
+enum SplashApp {
+    static let name = "Splash"
+    static let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "ai.inco.splash")
+}
+
 /// An application's Finder icon, or a generic symbol for command-line tools.
 struct AppIcon: View {
     let url: URL?

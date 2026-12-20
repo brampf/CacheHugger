@@ -9,6 +9,7 @@ enum Section: Hashable {
     case kind(RepoKind)
     case inUse
     case library
+    case splash
     case cleanup
 }
 
@@ -29,6 +30,7 @@ final class AppModel {
     /// Processes that use repositories.
     private(set) var processes: [ProcessUsage] = []
     private(set) var library: [RepoID: LibraryEntry] = [:]
+    private(set) var splashModels: [SplashModel] = []
     private(set) var suggestions: [CleanupSuggestion] = []
     private(set) var isDeleting = false
     private(set) var volumeFree: Int64?
@@ -41,6 +43,7 @@ final class AppModel {
 
     @ObservationIgnored private let metadataReader = MetadataReader()
     @ObservationIgnored private let lmStudio = LMStudioLibrary.standard()
+    @ObservationIgnored private let splash = SplashLibrary.standard()
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     @ObservationIgnored private var needsAnotherRefresh = false
     @ObservationIgnored private var isTransferCacheBusy = false
@@ -94,19 +97,21 @@ final class AppModel {
     }
 
     private func rescan() async {
-        let location = location, reader = metadataReader, lmStudio = lmStudio
-        let result = await Self.inBackground { () -> Result<(CacheSnapshot, [LibraryEntry], Int64?), any Error> in
+        let location = location, reader = metadataReader, lmStudio = lmStudio, splash = splash
+        let result = await Self.inBackground { () -> Result<(CacheSnapshot, [LibraryEntry], [SplashModel], Int64?), any Error> in
             Result {
                 let snapshot = try CacheScanner(location: location, metadataReader: reader).scan()
                 let values = try? location.hub.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-                return (snapshot, lmStudio.entries(hub: location.hub), values?.volumeAvailableCapacityForImportantUsage)
+                return (snapshot, lmStudio.entries(hub: location.hub), splash.models(hub: location.hub),
+                        values?.volumeAvailableCapacityForImportantUsage)
             }
         }
         guard location == self.location else { return }
         switch result {
-        case .success(let (newSnapshot, entries, free)):
+        case .success(let (newSnapshot, entries, installed, free)):
             snapshot = newSnapshot
             library = Dictionary(entries.map { ($0.repo, $0) }) { first, _ in first }
+            splashModels = installed
             volumeFree = free
             problem = nil
             selection = selection.filter { newSnapshot.repo($0) != nil }
@@ -148,6 +153,7 @@ final class AppModel {
         case .kind(let kind): repos.filter { $0.id.kind == kind }
         case .inUse: repos.filter { !users(of: $0).isEmpty }
         case .library: repos.filter { library[$0.id] != nil }
+        case .splash: repos.filter { !splashModels(using: $0.id).isEmpty }
         }
     }
 
@@ -155,6 +161,13 @@ final class AppModel {
         guard !processes.isEmpty else { return [] }
         let identities = repo.identities
         return processes.filter { !$0.identities.isDisjoint(with: identities) }
+    }
+
+    func splashModels(using repo: RepoID) -> [SplashModel] { splashModels.filter { $0.uses(repo) } }
+
+    /// Names of the Splash models that lose a file they need.
+    func splashModels(brokenBy plan: DeletionPlan) -> [String] {
+        Set(splashModels.filter { $0.isBroken(by: plan, hub: location.hub) }.map(\.name)).sorted()
     }
 
     /// Bytes a safe cleanup would free.

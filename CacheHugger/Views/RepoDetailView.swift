@@ -56,7 +56,10 @@ struct RepoDetailView: View {
 
     @ViewBuilder private var usage: some View {
         let users = model.users(of: repo)
-        let engines = Set(repo.revisions.flatMap(\.refs).compactMap { RefNamespace(ref: $0)?.name }).sorted()
+        let installed = model.splashModels(using: repo.id)
+        // Splash pins everything it installs, so its pin says something only if the installation is gone.
+        let engines = Set(repo.revisions.flatMap(\.refs).compactMap { RefNamespace(ref: $0)?.name })
+            .filter { installed.isEmpty || $0 != "splash" }.sorted()
         SwiftUI.Section("Used By") {
             ForEach(users) { ProcessRow(process: $0, detail: repo.isDownloading ? "Downloading" : "Files open") }
             if let entry = model.library[repo.id] {
@@ -70,11 +73,22 @@ struct RepoDetailView: View {
                     }
                 }
             }
+            ForEach(installed) { entry in
+                HStack(spacing: 10) {
+                    AppIcon(url: SplashApp.url, size: 24)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(SplashApp.name)
+                        Text(entry.summary(for: repo.id)).font(.caption).foregroundStyle(.secondary)
+                            .lineLimit(1).truncationMode(.middle)
+                    }
+                }
+                .help(entry.name)
+            }
             ForEach(engines, id: \.self) { engine in
                 Label("Pinned by \(engine)", systemImage: "pin")
                     .help("The \(engine) engine keeps its own reference to a revision of this repository.")
             }
-            if users.isEmpty, model.library[repo.id] == nil, engines.isEmpty {
+            if users.isEmpty, model.library[repo.id] == nil, installed.isEmpty, engines.isEmpty {
                 Text("No known app").foregroundStyle(.secondary)
             }
         }
@@ -228,6 +242,12 @@ private extension LibraryEntry {
         let kind = role == "drafter" ? "Listed as a draft model" : "Listed in the model library"
         guard let lastLoaded else { return kind }
         return "Last loaded \(lastLoaded.formatted(.relative(presentation: .named)))"
+    }
+}
+
+private extension SplashModel {
+    func summary(for repo: RepoID) -> String {
+        draftRepos.contains(repo) ? "Draft model for \(name)" : "Installed as \(name)"
     }
 }
 

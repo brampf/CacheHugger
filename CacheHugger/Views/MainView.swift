@@ -58,6 +58,7 @@ private struct SidebarView: View {
             SwiftUI.Section("Used By") {
                 row("Open Now", "bolt", .inUse)
                 if !model.library.isEmpty { row(LibraryApp.title, "books.vertical", .library) }
+                if !model.splashModels.isEmpty { row(SplashApp.name, "drop", .splash) }
             }
             SwiftUI.Section("Maintenance") {
                 Label("Clean Up", systemImage: "sparkles")

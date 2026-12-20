@@ -4,7 +4,7 @@ A native macOS app that shows what is in your Hugging Face cache, how much space
 
 - **Overview:** every cached repository as a tile sized by disk use.
 - **Details:** format, architecture, quantizations, context length, license, revisions and related models, read from the cached files themselves.
-- **Used by:** processes that have a model open right now, the LM Studio and Bionic library, and engines that pin a revision.
+- **Used by:** processes that have a model open right now, the LM Studio and Bionic library, models installed in Splash, and engines that pin a revision.
 - **Delete precisely:** a repository, one quantization or pipeline component, or one revision. Before you confirm, you see how much space it really frees.
 - **Clean up:** abandoned downloads, files without a model, empty repositories, the Xet transfer cache and older revisions.
 
@@ -30,7 +30,7 @@ CacheHugger looks in `~/.cache/huggingface/hub`. If your cache is elsewhere, cho
 ## Limits
 
 - "Used by" covers processes of your own user account. "Listed in LM Studio" means the app knows the model, not that it was ever loaded.
-- The LM Studio index is a private file. If its format changes, the library section disappears and everything else keeps working.
+- The LM Studio index and the Splash records are private files. If their format changes, that section and its warnings disappear and everything else keeps working. Splash is read from its standard folder only, not from `SPLASH_DATA_DIR`.
 - "Similar name" relations are a guess from repository names. "Base model" relations come from the model card or GGUF header.
 - Deleted files do not go to the Trash.
 
@@ -39,7 +39,7 @@ CacheHugger looks in `~/.cache/huggingface/hub`. If your cache is elsewhere, cho
 - [DESIGN.md](DESIGN.md): decisions and safety rules
 - [CHANGELOG.md](CHANGELOG.md)
 
-CacheHugger is not affiliated with Hugging Face, LM Studio or the makers of any model.
+CacheHugger is not affiliated with Hugging Face, LM Studio, Splash or the makers of any model.
 
 ## License
 

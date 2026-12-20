@@ -24,6 +24,10 @@ struct DeletionSheet: View {
                 if !listed.isEmpty, removesUsableFiles {
                     note("\(LibraryApp.title) can no longer load \(listed.count == 1 ? "this model" : "\(listed.count) of these models").", "books.vertical")
                 }
+                let broken = model.splashModels(brokenBy: plan)
+                if !broken.isEmpty {
+                    note("\(SplashApp.name) needs these files for \(broken.formatted()) and would have to download them again.", "drop")
+                }
                 if !users.isEmpty {
                     note("Open in \(users.formatted()). Quit it or unload the model first.", "exclamationmark.triangle.fill")
                 }
@@ -44,7 +48,10 @@ struct DeletionSheet: View {
     }
 
     private func note(_ text: String, _ symbol: String) -> some View {
-        Label(text, systemImage: symbol).fixedSize(horizontal: false, vertical: true)
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: symbol).frame(width: 20).accessibilityHidden(true)
+            Text(text).fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private var removesUsableFiles: Bool {
