@@ -13,7 +13,16 @@ CacheHugger makes no network requests. It has no third-party dependencies and do
 
 ## Requirements
 
-macOS 27 and Xcode 27 with Swift 6.2 or later.
+A Mac with Apple silicon and macOS 27. Building needs Xcode 27 with Swift 6.2 or later.
+
+## Install
+
+There are no prebuilt downloads yet. Clone the repository, then build the app and copy it to Applications:
+
+```bash
+scripts/build.sh
+cp -R build/DerivedData/Build/Products/Release/CacheHugger.app /Applications/
+```
 
 ## Build and test
 
@@ -22,9 +31,9 @@ scripts/build.sh            # Release build; prints the path of the app
 scripts/test.sh             # All tests; they use synthetic caches only
 ```
 
-`build.sh` records the Git commit, which the About window shows after the version. Uncommitted changes add `-dirty`. Builds made in Xcode show the build number instead.
-
 Or open `CacheHugger.xcodeproj` and run the `CacheHugger` scheme. Builds are signed ad hoc, so no Apple developer account is needed. A copy downloaded from elsewhere is not notarized, and macOS will ask for confirmation before it opens.
+
+`build.sh` records the Git commit, which the About window shows after the version. Uncommitted changes add `-dirty`. Builds made in Xcode show the build number instead.
 
 ## Cache location
 
@@ -32,7 +41,9 @@ CacheHugger looks in `~/.cache/huggingface/hub`. If your cache is elsewhere, cho
 
 ## Limits
 
-- "Used by" covers processes of your own user account. "Listed in LM Studio" means the app knows the model, not that it was ever loaded.
+- "Used by" covers processes of your own user account. A model in the LM Studio library is known to the app, but may never have been loaded.
+- "Other" means that none of the apps CacheHugger knows explains a repository. Another app may still need it.
+- The type comes from the cached files. A GGUF model whose vision projector was not downloaded counts as a language model.
 - The LM Studio index and the Splash records are private files. If their format changes, that section and its warnings disappear and everything else keeps working. Splash is read from its standard folder only, not from `SPLASH_DATA_DIR`.
 - "Similar name" relations are a guess from repository names. "Base model" relations come from the model card or GGUF header.
 - Deleted files do not go to the Trash.
@@ -40,7 +51,11 @@ CacheHugger looks in `~/.cache/huggingface/hub`. If your cache is elsewhere, cho
 ## Documentation
 
 - [DESIGN.md](DESIGN.md): decisions and safety rules
-- [CHANGELOG.md](CHANGELOG.md)
+- [CHANGELOG.md](CHANGELOG.md): changes in each version
+
+## Contributing
+
+Issues and pull requests are welcome. [AGENTS.md](AGENTS.md) lists the project's rules, for people and coding agents alike. Most important: never test deletion on a real cache, and every change to scanning or deletion comes with a test.
 
 CacheHugger is not affiliated with Hugging Face, LM Studio, Splash or the makers of any model.
 

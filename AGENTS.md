@@ -13,4 +13,10 @@ Start with [README.md](README.md) for commands and [DESIGN.md](DESIGN.md) for de
 
 ## Before delivery
 
-Run `scripts/test.sh` and `scripts/build.sh`. Add user-visible changes to CHANGELOG.md.
+Run `scripts/test.sh` and `scripts/build.sh`. Add user-visible changes to CHANGELOG.md under "Unreleased".
+
+## Releasing
+
+1. Move the "Unreleased" entries in CHANGELOG.md under a new version heading with the date.
+2. Set `MARKETING_VERSION` to that version and raise `CURRENT_PROJECT_VERSION` by one, in both build configurations of the project.
+3. Commit, then tag the commit `v<version>`.

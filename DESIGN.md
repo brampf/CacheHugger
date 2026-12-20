@@ -9,7 +9,7 @@ Hugging Face publishes the [cache layout](https://huggingface.co/docs/hub/local-
 | Dependencies | Python, `huggingface_hub` and its packages, or a bundled runtime | None |
 | Repositories, revisions, sizes | Yes | Yes |
 | Processes using a model, LM Studio and Splash libraries | No | Yes |
-| Format, architecture, quantization | No | Yes |
+| Format, architecture, quantization, model type | No | Yes |
 | Deleting one quantization | File by file | Yes |
 | Risk | Version on the user's Mac varies | We must follow changes to the layout |
 
