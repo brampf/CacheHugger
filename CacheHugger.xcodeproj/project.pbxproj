@@ -99,8 +99,8 @@
 			"name" = "Debug";
 			"buildSettings" = {
 				"SDKROOT" = "macosx";
-				"CURRENT_PROJECT_VERSION" = "2";
-				"MARKETING_VERSION" = "0.2.0";
+				"CURRENT_PROJECT_VERSION" = "3";
+				"MARKETING_VERSION" = "0.3.0";
 				"MACOSX_DEPLOYMENT_TARGET" = "27.0";
 				"CLANG_ENABLE_MODULES" = "YES";
 				"SWIFT_VERSION" = "6.0";
@@ -115,8 +115,8 @@
 			"name" = "Release";
 			"buildSettings" = {
 				"SDKROOT" = "macosx";
-				"CURRENT_PROJECT_VERSION" = "2";
-				"MARKETING_VERSION" = "0.2.0";
+				"CURRENT_PROJECT_VERSION" = "3";
+				"MARKETING_VERSION" = "0.3.0";
 				"MACOSX_DEPLOYMENT_TARGET" = "27.0";
 				"CLANG_ENABLE_MODULES" = "YES";
 				"SWIFT_VERSION" = "6.0";
