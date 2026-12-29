@@ -163,7 +163,13 @@ private struct MiniTile: View {
                 if frame.width > 44, frame.height > 22 {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(title).fontWeight(.medium).foregroundStyle(Color.primary).lineLimit(frame.height > 60 ? 2 : 1)
-                        if frame.height > 38 { Text(size.bytes).foregroundStyle(Color.secondary).lineLimit(1).minimumScaleFactor(0.8) }
+                        if frame.height > 38 {
+                            ViewThatFits(in: .horizontal) {
+                                Text(size.bytes)
+                                Text(size.shortBytes)
+                            }
+                            .foregroundStyle(Color.secondary).lineLimit(1)
+                        }
                     }
                     .font(.caption2)
                     .multilineTextAlignment(.leading)
