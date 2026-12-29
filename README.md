@@ -2,7 +2,7 @@
 
 # CacheHugger
 
-A native macOS app that shows what is in your Hugging Face cache, how much space it takes and which apps use it, and that removes what you no longer need without breaking the rest.
+A native macOS app that shows what is in your Hugging Face cache, how much space it takes and which apps use it, and that removes what you no longer need without breaking the rest. Widgets keep the size of the cache in view on your desktop.
 
 ![The library: every cached model with its size, type, format and the apps that use it, and details of the selected model](docs/library.png)
 
@@ -11,7 +11,7 @@ A native macOS app that shows what is in your Hugging Face cache, how much space
 - **Details:** format, architecture, quantizations, context length, license, revisions and related models, read from the cached files themselves.
 - **Used by:** processes that have a model open right now, the LM Studio and Bionic library, models installed in Splash, and engines that pin a revision. Everything else is listed under Other.
 - **Delete precisely:** a repository, one quantization or pipeline component, or one revision. Before you confirm, you see how much space it really frees.
-- **Widgets:** the size of the cache and its largest repositories on the desktop or in Notification Center. A click opens them in the app.
+- **[Widgets](#widgets):** the size of the cache and its largest repositories on the desktop or in Notification Center. A click opens them in the app.
 - **Clean up:** abandoned downloads, files without a model, empty repositories, the Xet transfer cache and older revisions.
 
 ![The overview: a treemap of the cache by disk use, colored by format](docs/overview.png)
@@ -50,7 +50,17 @@ CacheHugger looks in `~/.cache/huggingface/hub`. If your cache is elsewhere, cho
 
 ## Widgets
 
-Open CacheHugger once, then right-click the desktop, choose Edit Widgets and search for CacheHugger. The widgets read the cache themselves, so they stay current when the app is not running. macOS decides when they update, typically every half hour, and sooner while the app is open.
+A small version of the overview, in three sizes:
+
+| Size | Shows | A click opens |
+|---|---|---|
+| Small | Size of the cache, number of repositories, share of each format, space available | The overview |
+| Medium | Size of the cache, space available and a treemap of the largest repositories | The repository you click, otherwise the overview |
+| Large | The same with more repositories, a legend and the time of the last update | The repository you click, otherwise the overview |
+
+To add one, open CacheHugger once, then right-click the desktop, choose Edit Widgets and search for CacheHugger.
+
+The widgets only read and never delete. They read the cache themselves, so they stay current when the app is not running. macOS decides when they update, typically every half hour, and sooner while the app is open.
 
 Widgets use the standard folder or the one chosen in Settings, but not `HF_HUB_CACHE` and the other variables. They do not show which apps use a model or what can be cleaned up.
 
