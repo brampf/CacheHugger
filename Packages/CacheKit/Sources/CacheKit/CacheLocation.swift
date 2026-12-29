@@ -16,7 +16,7 @@ public struct CacheLocation: Hashable, Sendable {
     /// Resolves the location in the order the Hugging Face client uses.
     public static func standard(
         environment: [String: String] = ProcessInfo.processInfo.environment,
-        home: URL = FileManager.default.homeDirectoryForCurrentUser
+        home: URL = userHome
     ) -> CacheLocation {
         func folder(_ key: String) -> URL? {
             guard let value = environment[key], !value.isEmpty else { return nil }
@@ -28,6 +28,30 @@ public struct CacheLocation: Hashable, Sendable {
             ?? home.appending(path: ".cache/huggingface")
         let hub = folder("HF_HUB_CACHE") ?? folder("HUGGINGFACE_HUB_CACHE") ?? base.appending(path: "hub")
         return CacheLocation(hub: hub, xet: folder("HF_XET_CACHE") ?? base.appending(path: "xet"))
+    }
+
+    /// The app's preference that holds the chosen folder. The widgets read it too.
+    public static let chosenFolderKey = "cacheFolder"
+
+    /// The folder a person chose. They may pick the one above `hub`, which is the one they see in tutorials.
+    public init(chosenFolder path: String) {
+        let folder = URL(filePath: path, directoryHint: .isDirectory)
+        let hub = folder.appending(path: "hub", directoryHint: .isDirectory)
+        self.init(hub: FileManager.default.fileExists(atPath: hub.path) ? hub : folder)
+    }
+
+    /// The real home folder. In a sandbox, such as a widget's, `FileManager` returns the container instead.
+    public static var userHome: URL {
+        guard let entry = getpwuid(getuid()), let path = entry.pointee.pw_dir else {
+            return FileManager.default.homeDirectoryForCurrentUser
+        }
+        return URL(filePath: String(cString: path), directoryHint: .isDirectory)
+    }
+
+    /// Space available to the volume that holds the cache.
+    public var volumeFree: Int64? {
+        let values = try? hub.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
+        return values?.volumeAvailableCapacityForImportantUsage
     }
 
     public var exists: Bool { FileStat(path: hub.path, followingLinks: true)?.kind == .directory }

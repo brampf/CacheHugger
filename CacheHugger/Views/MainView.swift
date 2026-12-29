@@ -13,6 +13,7 @@ struct MainView: View {
             detail
         }
         .task(id: model.location) { await model.monitor() }
+        .onOpenURL { if let link = AppLink($0) { model.open(link) } }
         .sheet(item: $model.pendingDeletion) { DeletionSheet(pending: $0) }
         .alert("Couldn’t Delete", isPresented: Binding { model.failure != nil } set: { if !$0 { model.failure = nil } }) {
         } message: {

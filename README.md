@@ -11,6 +11,7 @@ A native macOS app that shows what is in your Hugging Face cache, how much space
 - **Details:** format, architecture, quantizations, context length, license, revisions and related models, read from the cached files themselves.
 - **Used by:** processes that have a model open right now, the LM Studio and Bionic library, models installed in Splash, and engines that pin a revision. Everything else is listed under Other.
 - **Delete precisely:** a repository, one quantization or pipeline component, or one revision. Before you confirm, you see how much space it really frees.
+- **Widgets:** the size of the cache and its largest repositories on the desktop or in Notification Center. A click opens them in the app.
 - **Clean up:** abandoned downloads, files without a model, empty repositories, the Xet transfer cache and older revisions.
 
 ![The overview: a treemap of the cache by disk use, colored by format](docs/overview.png)
@@ -46,6 +47,12 @@ Or open `CacheHugger.xcodeproj` and run the `CacheHugger` scheme. Builds are sig
 ## Cache location
 
 CacheHugger looks in `~/.cache/huggingface/hub`. If your cache is elsewhere, choose the folder in Settings. Apps started from the Dock do not see variables from your shell profile; `HF_HUB_CACHE`, `HF_HOME` and `XDG_CACHE_HOME` apply only if you start the app from a shell that sets them.
+
+## Widgets
+
+Open CacheHugger once, then right-click the desktop, choose Edit Widgets and search for CacheHugger. The widgets read the cache themselves, so they stay current when the app is not running. macOS decides when they update, typically every half hour, and sooner while the app is open.
+
+Widgets use the standard folder or the one chosen in Settings, but not `HF_HUB_CACHE` and the other variables. They do not show which apps use a model or what can be cleaned up.
 
 ## Limits
 

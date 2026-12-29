@@ -4,6 +4,10 @@ All notable changes to CacheHugger. Versions follow [Semantic Versioning](https:
 
 ## Unreleased
 
+### Added
+
+- Widgets in three sizes that show the size of the cache, the space available and the largest repositories. A click opens the app, or the repository itself.
+
 ## 0.2.0 – 2026-12-20
 
 ### Added

@@ -21,6 +21,7 @@ The last row is the cost of this decision. Tests on synthetic caches cover each 
 
 - `Packages/CacheKit`: scanning, metadata, process detection and deletion. Foundation only, no UI.
 - `Packages/CacheKit/Sources/TreemapLayout`: geometry of the overview.
+- `CacheHuggerWidgets`: the widget extension. `Shared` holds the colors and formats it has in common with the app.
 - `CacheHugger`: the SwiftUI app. `AppModel` owns all mutable state; scanning and deletion run off the main actor.
 
 ## Deletion rules
@@ -54,6 +55,16 @@ The type says what a model does. Mixture of experts is shown separately because 
 Without any of these the type stays empty. A GGUF repository whose projector was not downloaded counts as a language model, because that is what the cached files can do.
 
 This needs access to other processes and to a folder outside any container, so the app is not sandboxed and cannot be distributed through the Mac App Store.
+
+## Widgets
+
+The widgets scan the cache themselves instead of showing data left by the app, so they stay correct when the app is not running. An app group would be the usual way to share data, but it needs a developer team, and builds are signed ad hoc.
+
+Widget extensions must be sandboxed. Two read-only exceptions make the scan possible: the file system, because the cache folder can be chosen freely and entitlements are fixed at build time, and the app's preferences, which hold that choice. The widgets cannot write, and never delete.
+
+"Open Now" and "Clean Up" are left out. Both depend on the files other processes have open, which the sandbox hides, and a wrong answer would invite deleting a model in use.
+
+Links of the form `cachehugger://repo/<folder name>` open the app. Any app can send one, so a link may only navigate.
 
 ## Interface
 

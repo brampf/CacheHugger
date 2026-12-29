@@ -1,6 +1,7 @@
 import AppKit
 import CacheKit
 import Observation
+import WidgetKit
 
 /// What the main window shows.
 enum Section: Hashable {
@@ -52,7 +53,11 @@ final class AppModel {
     @ObservationIgnored private var needsAnotherRefresh = false
     @ObservationIgnored private var isTransferCacheBusy = false
 
-    private static let locationKey = "cacheFolder"
+    /// What the widgets were last told to show.
+    @ObservationIgnored private var widgetSummary: CacheSummary?
+    @ObservationIgnored private var widgetTask: Task<Void, Never>?
+
+    private static let locationKey = CacheLocation.chosenFolderKey
 
     init() {
         location = Self.storedLocation() ?? .standard()
@@ -105,9 +110,7 @@ final class AppModel {
         let result = await Self.inBackground { () -> Result<(CacheSnapshot, [LibraryEntry], [SplashModel], Int64?), any Error> in
             Result {
                 let snapshot = try CacheScanner(location: location, metadataReader: reader).scan()
-                let values = try? location.hub.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-                return (snapshot, lmStudio.entries(hub: location.hub), splash.models(hub: location.hub),
-                        values?.volumeAvailableCapacityForImportantUsage)
+                return (snapshot, lmStudio.entries(hub: location.hub), splash.models(hub: location.hub), location.volumeFree)
             }
         }
         guard location == self.location else { return }
@@ -124,6 +127,21 @@ final class AppModel {
         case .failure:
             snapshot = nil
             problem = "There is no Hugging Face cache at \(location.hub.path(percentEncoded: false))."
+        }
+        updateWidgets()
+    }
+
+    /// Widgets scan on their own schedule; this makes them follow changes sooner. A download changes
+    /// the sizes with every scan, so requests within a minute are combined.
+    private func updateWidgets() {
+        let summary = snapshot.map(CacheSummary.init)
+        guard summary != widgetSummary, widgetTask == nil else { return }
+        widgetSummary = summary
+        WidgetCenter.shared.reloadAllTimelines()
+        widgetTask = Task {
+            try? await Task.sleep(for: .seconds(60))
+            widgetTask = nil
+            updateWidgets()
         }
     }
 
@@ -206,6 +224,13 @@ final class AppModel {
         showsInspector = true
     }
 
+    func open(_ link: AppLink) {
+        switch link {
+        case .overview: section = .overview
+        case .repo(let id): show(id)
+        }
+    }
+
     func requestDeletion(of ids: Set<RepoID>) {
         guard let first = ids.first else { return }
         let title = ids.count == 1 ? "Delete “\(first.name)”?" : "Delete \(ids.count) repositories?"
@@ -257,10 +282,6 @@ final class AppModel {
     }
 
     private static func storedLocation() -> CacheLocation? {
-        guard let path = UserDefaults.standard.string(forKey: locationKey) else { return nil }
-        let folder = URL(filePath: path, directoryHint: .isDirectory)
-        // People may pick the folder above `hub`, which is the one they see in tutorials.
-        let hub = folder.appending(path: "hub", directoryHint: .isDirectory)
-        return CacheLocation(hub: FileManager.default.fileExists(atPath: hub.path) ? hub : folder)
+        UserDefaults.standard.string(forKey: locationKey).map(CacheLocation.init(chosenFolder:))
     }
 }
