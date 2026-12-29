@@ -52,6 +52,8 @@ CacheHugger looks in `~/.cache/huggingface/hub`. If your cache is elsewhere, cho
 
 A small version of the overview, in three sizes:
 
+![The widgets in three sizes: size of the cache, space available and, in the larger two, a treemap of the largest repositories](docs/widgets.png)
+
 | Size | Shows | A click opens |
 |---|---|---|
 | Small | Size of the cache, number of repositories, share of each format, space available | The overview |
