@@ -4,6 +4,8 @@ All notable changes to CacheHugger. Versions follow [Semantic Versioning](https:
 
 ## Unreleased
 
+## 0.3.1 – 2026-12-29
+
 ### Fixed
 
 - Narrow tiles in the widgets show a rounded size instead of cutting it off
